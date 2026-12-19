@@ -1,0 +1,38 @@
+<section class="cart-page">
+  <div class="container">
+    <h1>Varukorg</h1>
+
+    {% if cart.item_count > 0 %}
+      <form action="{{ routes.cart_url }}" method="post">
+        {% for item in cart.items %}
+          <div class="cart-item">
+            <a href="{{ item.url }}">{{ item.product.title }}</a>
+            {% unless item.variant.title == 'Default Title' %}
+              <span>({{ item.variant.title }})</span>
+            {% endunless %}
+            <input type="number" name="updates[]" value="{{ item.quantity }}" min="0">
+            <span data-base-price="{{ item.final_line_price }}">{{ item.final_line_price | money }}</span>
+          </div>
+        {% endfor %}
+
+        <p>
+          Delsumma:
+          <strong data-base-price="{{ cart.total_price }}">{{ cart.total_price | money }}</strong>
+        </p>
+
+        <button type="submit" name="update">Uppdatera</button>
+        <button type="submit" name="checkout">Till kassan</button>
+      </form>
+    {% else %}
+      <p>Varukorgen är tom.</p>
+      <a href="{{ routes.all_products_collection_url }}">Tillbaka till butiken</a>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Varukorg",
+  "settings": []
+}
+{% endschema %}

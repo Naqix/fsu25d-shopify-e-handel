@@ -1,0 +1,25 @@
+<header class="site-header">
+  <div class="container">
+    <a href="{{ routes.root_url }}">{{ shop.name }}</a>
+    <nav>
+      {% for link in section.settings.menu.links %}
+        <a href="{{ link.url }}">{{ link.title }}</a>
+      {% endfor %}
+      <a href="{{ routes.cart_url }}">Varukorg ({{ cart.item_count }})</a>
+    </nav>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Meny",
+      "default": "main-menu"
+    }
+  ]
+}
+{% endschema %}

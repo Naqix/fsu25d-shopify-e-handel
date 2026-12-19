@@ -1,0 +1,20 @@
+{
+  "sections": {
+    "hero": {
+      "type": "main-hero",
+      "settings": {
+        "heading": "Butik",
+        "subheading": "Kort beskrivning här.",
+        "cta_label": "Se produkter"
+      }
+    },
+    "featured": {
+      "type": "featured-collection",
+      "settings": {
+        "heading": "Produkter",
+        "products_to_show": 8
+      }
+    }
+  },
+  "order": ["hero", "featured"]
+}

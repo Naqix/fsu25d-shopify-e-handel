@@ -1,0 +1,31 @@
+<section class="collection-page">
+  <div class="container">
+    <h1>{{ collection.title }}</h1>
+    {% if collection.description != blank %}
+      <div>{{ collection.description }}</div>
+    {% endif %}
+
+    <div class="product-grid">
+      {% for product in collection.products %}
+        <article class="product-card">
+          <a href="{{ product.url }}">
+            {% if product.featured_image %}
+              <img src="{{ product.featured_image | image_url: width: 600 }}" alt="{{ product.title | escape }}" loading="lazy">
+            {% endif %}
+            <h3>{{ product.title }}</h3>
+            <p data-base-price="{{ product.price }}">{{ product.price | money }}</p>
+          </a>
+        </article>
+      {% else %}
+        <p>Inga produkter i den här kollektionen.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Kollektionssida",
+  "settings": []
+}
+{% endschema %}

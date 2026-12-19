@@ -1,0 +1,15 @@
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Environment & secrets
+.env
+.env.*
+
+# Node (if using local CLI tooling)
+node_modules/
+
+# Shopify CLI cache
+.shopify/

@@ -1,0 +1,49 @@
+<section class="featured-collection">
+  <div class="container">
+    <h2>{{ section.settings.heading }}</h2>
+    {% assign featured = section.settings.collection | default: collections.all %}
+    <div class="product-grid">
+      {% for product in featured.products limit: section.settings.products_to_show %}
+        <article class="product-card">
+          <a href="{{ product.url }}">
+            {% if product.featured_image %}
+              <img src="{{ product.featured_image | image_url: width: 600 }}" alt="{{ product.title | escape }}" loading="lazy">
+            {% endif %}
+            <h3>{{ product.title }}</h3>
+            <p data-base-price="{{ product.price }}">{{ product.price | money }}</p>
+          </a>
+        </article>
+      {% else %}
+        <p>Inga produkter än.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Utvald kollektion",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Rubrik",
+      "default": "Produkter"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Kollektion"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "Antal produkter",
+      "min": 2,
+      "max": 12,
+      "step": 2,
+      "default": 8
+    }
+  ]
+}
+{% endschema %}
