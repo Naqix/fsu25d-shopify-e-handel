@@ -1,16 +1,18 @@
 <section class="featured-collection">
   <div class="container">
-    <h2>{{ section.settings.heading }}</h2>
+    <h2 class="section-heading">{{ section.settings.heading }}</h2>
     {% assign featured = section.settings.collection | default: collections.all %}
     <div class="product-grid">
       {% for product in featured.products limit: section.settings.products_to_show %}
         <article class="product-card">
           <a href="{{ product.url }}">
             {% if product.featured_image %}
-              <img src="{{ product.featured_image | image_url: width: 600 }}" alt="{{ product.title | escape }}" loading="lazy">
+              <img class="product-card-img" src="{{ product.featured_image | image_url: width: 600 }}" alt="{{ product.title | escape }}" loading="lazy">
+            {% else %}
+              <div class="product-card-placeholder">Ingen bild</div>
             {% endif %}
-            <h3>{{ product.title }}</h3>
-            <p data-base-price="{{ product.price }}">{{ product.price | money }}</p>
+            <h3 class="product-card-title">{{ product.title }}</h3>
+            <p class="product-card-price" data-base-price="{{ product.price }}">{{ product.price | money }}</p>
           </a>
         </article>
       {% else %}
