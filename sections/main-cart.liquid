@@ -1,4 +1,8 @@
-<section class="cart-page">
+<section
+  class="cart-page"
+  data-cart-total="{{ cart.total_price | divided_by: 100.0 }}"
+  data-currency="{{ cart.currency.iso_code }}"
+>
   <div class="container">
     <h1 class="section-heading">Varukorg</h1>
 

@@ -30,7 +30,14 @@
             <label class="field-label" for="variant-select">Variant</label>
             <select id="variant-select" class="variant-select" name="id">
               {% for variant in product.variants %}
-                <option value="{{ variant.id }}" {% unless variant.available %}disabled{% endunless %}>
+                <option
+                  value="{{ variant.id }}"
+                  data-base-price="{{ variant.price }}"
+                  data-price="{{ variant.price | divided_by: 100.0 }}"
+                  data-variant-title="{{ variant.title | escape }}"
+                  {% if variant.id == product.selected_or_first_available_variant.id %}selected{% endif %}
+                  {% unless variant.available %}disabled{% endunless %}
+                >
                   {{ variant.title }} - {{ variant.price | money }}
                 </option>
               {% endfor %}
