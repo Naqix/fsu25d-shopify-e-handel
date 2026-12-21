@@ -31,8 +31,9 @@
 
     {{ 'theme.css' | asset_url | stylesheet_tag }}
     <script src="{{ 'theme.js' | asset_url }}" defer></script>
+    <script src="{{ 'currency.js' | asset_url }}" defer></script>
   </head>
-  <body>
+  <body data-base-currency="{{ cart.currency.iso_code }}">
     {% if settings.gtm_id != blank %}
       <noscript>
         <iframe src="https://www.googletagmanager.com/ns.html?id={{ settings.gtm_id | strip | escape }}" height="0" width="0" style="display:none;visibility:hidden"></iframe>
