@@ -1,0 +1,31 @@
+<section class="collection-page">
+  <div class="container">
+    <h1 class="section-heading">Kollektioner</h1>
+
+    <div class="product-grid">
+      {% for col in collections %}
+        <article class="product-card">
+          <a href="{{ col.url }}">
+            {% assign col_image = col.image | default: col.products.first.featured_image %}
+            {% if col_image %}
+              <img class="product-card-img" src="{{ col_image | image_url: width: 600 }}" alt="{{ col.title | escape }}" loading="lazy">
+            {% else %}
+              <div class="product-card-placeholder">Ingen bild</div>
+            {% endif %}
+            <h2 class="product-card-title">{{ col.title }}</h2>
+            <p class="product-card-price">{% if col.all_products_count == 1 %}1 produkt{% else %}{{ col.all_products_count }} produkter{% endif %}</p>
+          </a>
+        </article>
+      {% else %}
+        <p>Inga kollektioner än.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Kollektionslista",
+  "settings": []
+}
+{% endschema %}

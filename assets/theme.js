@@ -67,12 +67,21 @@ document.addEventListener('DOMContentLoaded', function() {
     if (cartForm) {
       const currency = cartPage.dataset.currency;
       const value = Number(cartPage.dataset.cartTotal || 0);
+      const items = Array.from(cartForm.querySelectorAll('.cart-item')).map(function(itemEl) {
+        return {
+          item_id: itemEl.dataset.itemId,
+          item_name: itemEl.dataset.itemName,
+          price: Number(itemEl.dataset.itemPrice || 0),
+          quantity: Number(itemEl.dataset.itemQuantity || 1)
+        };
+      });
 
       window.dataLayer.push({
         event: 'view_cart',
         ecommerce: {
           currency: currency,
-          value: value
+          value: value,
+          items: items
         }
       });
 
@@ -82,7 +91,8 @@ document.addEventListener('DOMContentLoaded', function() {
             event: 'begin_checkout',
             ecommerce: {
               currency: currency,
-              value: value
+              value: value,
+              items: items
             }
           });
         }

@@ -10,7 +10,13 @@
       <form class="cart-form" action="{{ routes.cart_url }}" method="post">
         <div class="cart-list">
           {% for item in cart.items %}
-            <div class="cart-item">
+            <div
+              class="cart-item"
+              data-item-id="{{ item.product_id }}"
+              data-item-name="{{ item.product.title | escape }}{% unless item.variant.title == 'Default Title' %} - {{ item.variant.title | escape }}{% endunless %}"
+              data-item-price="{{ item.final_price | divided_by: 100.0 }}"
+              data-item-quantity="{{ item.quantity }}"
+            >
               {% if item.image %}
                 <a href="{{ item.url }}">
                   <img class="cart-item-img" src="{{ item.image | image_url: width: 160 }}" alt="{{ item.product.title | escape }}" loading="lazy">
@@ -22,6 +28,7 @@
                 {% unless item.variant.title == 'Default Title' %}
                   <p>{{ item.variant.title }}</p>
                 {% endunless %}
+                <a class="cart-item-remove" href="{{ item.url_to_remove }}">Ta bort</a>
               </div>
 
               <input class="cart-item-qty" type="number" name="updates[]" value="{{ item.quantity }}" min="0">
