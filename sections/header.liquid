@@ -1,11 +1,19 @@
 <header class="site-header">
-  <div class="container">
-    <a href="{{ routes.root_url }}">{{ shop.name }}</a>
-    <nav>
+  <div class="container header-inner">
+    <a class="site-logo" href="{{ routes.root_url }}">{{ shop.name }}</a>
+    <nav class="site-nav">
       {% for link in section.settings.menu.links %}
         <a href="{{ link.url }}">{{ link.title }}</a>
       {% endfor %}
-      <a href="{{ routes.cart_url }}">Varukorg ({{ cart.item_count }})</a>
+      <a class="cart-link" href="{{ routes.cart_url }}">Varukorg ({{ cart.item_count }})</a>
+      <div class="currency-picker">
+        <select id="currency-select" class="currency-select" aria-label="Valuta">
+          <option value="SEK">SEK</option>
+          <option value="EUR">EUR</option>
+          <option value="USD">USD</option>
+        </select>
+        <span id="currency-status" class="currency-status" aria-live="polite"></span>
+      </div>
     </nav>
   </div>
 </header>

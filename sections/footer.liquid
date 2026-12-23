@@ -1,12 +1,26 @@
 <footer class="site-footer">
-  <div class="container">
+  <div class="container footer-inner">
     <p>&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}</p>
+    {% if section.settings.menu.links.size > 0 %}
+      <nav class="footer-links">
+        {% for link in section.settings.menu.links %}
+          <a href="{{ link.url }}">{{ link.title }}</a>
+        {% endfor %}
+      </nav>
+    {% endif %}
   </div>
 </footer>
 
 {% schema %}
 {
   "name": "Footer",
-  "settings": []
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Meny",
+      "default": "footer"
+    }
+  ]
 }
 {% endschema %}

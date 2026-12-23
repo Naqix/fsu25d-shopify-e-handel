@@ -3,15 +3,18 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ page_title }}</title>
+    <title>{{ page_title }}{% unless page_title contains shop.name %} - {{ shop.name }}{% endunless %}</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
 
+    <script>
+      window.dataLayer = window.dataLayer || [];
+    </script>
+
     {% if settings.gtm_id != blank %}
       <script>
-        window.dataLayer = window.dataLayer || [];
         (function(w, d, s, l, i) {
           w[l] = w[l] || [];
           w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
@@ -28,8 +31,9 @@
 
     {{ 'theme.css' | asset_url | stylesheet_tag }}
     <script src="{{ 'theme.js' | asset_url }}" defer></script>
+    <script src="{{ 'currency.js' | asset_url }}" defer></script>
   </head>
-  <body>
+  <body data-base-currency="{{ cart.currency.iso_code }}">
     {% if settings.gtm_id != blank %}
       <noscript>
         <iframe src="https://www.googletagmanager.com/ns.html?id={{ settings.gtm_id | strip | escape }}" height="0" width="0" style="display:none;visibility:hidden"></iframe>

@@ -1,8 +1,8 @@
 <section class="collection-page">
   <div class="container">
-    <h1>{{ collection.title }}</h1>
+    <h1 class="section-heading">{{ collection.title }}</h1>
     {% if collection.description != blank %}
-      <div>{{ collection.description }}</div>
+      <div class="collection-description">{{ collection.description }}</div>
     {% endif %}
 
     <div class="product-grid">
@@ -10,10 +10,12 @@
         <article class="product-card">
           <a href="{{ product.url }}">
             {% if product.featured_image %}
-              <img src="{{ product.featured_image | image_url: width: 600 }}" alt="{{ product.title | escape }}" loading="lazy">
+              <img class="product-card-img" src="{{ product.featured_image | image_url: width: 600 }}" alt="{{ product.title | escape }}" loading="lazy">
+            {% else %}
+              <div class="product-card-placeholder">Ingen bild</div>
             {% endif %}
-            <h3>{{ product.title }}</h3>
-            <p data-base-price="{{ product.price }}">{{ product.price | money }}</p>
+            <h3 class="product-card-title">{{ product.title }}</h3>
+            <p class="product-card-price" data-base-price="{{ product.price }}">{{ product.price | money }}</p>
           </a>
         </article>
       {% else %}

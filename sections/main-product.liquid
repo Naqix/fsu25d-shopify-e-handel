@@ -1,33 +1,57 @@
-<section class="product-page">
+<section
+  class="product-page"
+  data-product-id="{{ product.id }}"
+  data-product-title="{{ product.title | escape }}"
+  data-product-price="{{ product.selected_or_first_available_variant.price | divided_by: 100.0 }}"
+  data-currency="{{ cart.currency.iso_code }}"
+>
   <div class="container">
-    {% if product.featured_image %}
-      <img src="{{ product.featured_image | image_url: width: 900 }}" alt="{{ product.title | escape }}">
-    {% endif %}
+    <div class="product-layout">
+      <div class="product-media">
+        {% if product.featured_image %}
+          <img src="{{ product.featured_image | image_url: width: 900 }}" alt="{{ product.title | escape }}">
+        {% else %}
+          <div class="product-card-placeholder">Ingen bild</div>
+        {% endif %}
+      </div>
 
-    <h1>{{ product.title }}</h1>
-    <p data-base-price="{{ product.selected_or_first_available_variant.price }}">
-      {{ product.selected_or_first_available_variant.price | money }}
-    </p>
-    <div>{{ product.description }}</div>
+      <div class="product-info">
+        <h1>{{ product.title }}</h1>
+        <p class="product-price" data-base-price="{{ product.selected_or_first_available_variant.price }}">
+          {{ product.selected_or_first_available_variant.price | money }}
+        </p>
 
-    {% form 'product', product %}
-      {% if product.variants.size > 1 %}
-        <label for="variant-select">Variant</label>
-        <select id="variant-select" name="id">
-          {% for variant in product.variants %}
-            <option value="{{ variant.id }}" {% unless variant.available %}disabled{% endunless %}>
-              {{ variant.title }} - {{ variant.price | money }}
-            </option>
-          {% endfor %}
-        </select>
-      {% else %}
-        <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
-      {% endif %}
+        {% if product.description != blank %}
+          <div class="product-description">{{ product.description }}</div>
+        {% endif %}
 
-      <button type="submit" {% unless product.available %}disabled{% endunless %}>
-        {% if product.available %}Lägg i varukorg{% else %}Slut i lager{% endif %}
-      </button>
-    {% endform %}
+        {% form 'product', product, class: 'product-form' %}
+          {% if product.variants.size > 1 %}
+            <label class="field-label" for="variant-select">Variant</label>
+            <select id="variant-select" class="variant-select" name="id">
+              {% for variant in product.variants %}
+                <option
+                  value="{{ variant.id }}"
+                  data-base-price="{{ variant.price }}"
+                  data-price="{{ variant.price | divided_by: 100.0 }}"
+                  data-variant-title="{{ variant.title | escape }}"
+                  {% if variant.id == product.selected_or_first_available_variant.id %}selected{% endif %}
+                  {% unless variant.available %}disabled{% endunless %}
+                >
+                  {{ variant.title }} - {{ variant.price | money }}
+                </option>
+              {% endfor %}
+            </select>
+          {% else %}
+            <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+          {% endif %}
+
+          <button class="btn" type="submit" {% unless product.available %}disabled{% endunless %}>
+            {% if product.available %}Lägg i varukorg{% else %}Slut i lager{% endif %}
+          </button>
+        {% endform %}
+      </div>
+    </div>
   </div>
 </section>
 
